@@ -1,0 +1,17 @@
+version: '3.8'
+
+services:
+  transformer-hmi:
+    build: .
+    container_name: transformer_hmi
+    restart: always
+    # Na sterownikach WAGO/Linux Industrial 'network_mode: host' 
+    # zapewnia najniższe opóźnienia i brak problemów z portami WebSocket.
+    network_mode: host
+    environment:
+      - NODE_ENV=production
+    logging:
+      driver: "json-file"
+      options:
+        max-size: "5m"
+        max-file: "2"
